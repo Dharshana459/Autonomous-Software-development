@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autonomous Dev Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-name">Autonomous Dev Team</div>
+          <div class="brand-sub">Powered by AI Agents</div>
+        </div>
+      </div>
+      <div class="header-badge">6 Agents · Groq LLM</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">Describe your idea.<br><span class="gradient-text">AI builds it for you.</span></h1>
+      <p class="hero-sub">6 specialized AI agents collaborate to generate a complete full-stack project — requirements, UI design, backend, database, tests, and docs.</p>
+    </section>
+
+    <!-- Input -->
+    <section class="input-card">
+      <label class="input-label">Your Software Idea</label>
+      <textarea id="ideaInput" placeholder="Example: Build a restaurant website with online reservations, menu display, and admin dashboard" rows="4"></textarea>
+      <div class="input-footer">
+        <span class="input-hint">💡 Be as descriptive as possible for better results</span>
+        <button id="runBtn" onclick="runAgents()">
+          <span id="btnIcon">🚀</span>
+          <span id="btnText">Run Agents</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="pipeline-section" id="statusSection" style="display:none">
+      <div class="section-header">
+        <h2>Agent Pipeline</h2>
+        <div class="pipeline-status" id="pipelineStatus">Initializing...</div>
+      </div>
+      <div class="pipeline">
+
+        <div class="agent-card" id="card-requirement">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">📋</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Requirement Agent</div>
+            <div class="agent-desc">Extracts pages, features & tech stack from your idea</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-requirement"></span>
+            <span class="badge pending" id="badge-requirement">Pending</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector"><div class="connector-line"></div></div>
+
+        <div class="agent-card" id="card-ui_designer">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">🎨</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">UI Designer Agent</div>
+            <div class="agent-desc">Designs color palette, typography & page wireframes</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-ui_designer"></span>
+            <span class="badge pending" id="badge-ui_designer">Pending</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector"><div class="connector-line"></div></div>
+
+        <div class="agent-card" id="card-backend">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">⚙️</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Backend Developer Agent</div>
+            <div class="agent-desc">Generates Flask app, REST API endpoints & folder structure</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-backend"></span>
+            <span class="badge pending" id="badge-backend">Pending</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector"><div class="connector-line"></div></div>
+
+        <div class="agent-card" id="card-database">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">🗄️</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Database Agent</div>
+            <div class="agent-desc">Creates SQL schema, tables, relationships & sample data</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-database"></span>
+            <span class="badge pending" id="badge-database">Pending</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector"><div class="connector-line"></div></div>
+
+        <div class="agent-card" id="card-tester">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">🧪</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Tester Agent</div>
+            <div class="agent-desc">Validates completeness, finds bugs & security issues</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-tester"></span>
+            <span class="badge pending" id="badge-tester">Pending</span>
+          </div>
+        </div>
+
+        <div class="pipeline-connector"><div class="connector-line"></div></div>
+
+        <div class="agent-card" id="card-documentation">
+          <div class="agent-icon-wrap">
+            <span class="agent-emoji">📚</span>
+          </div>
+          <div class="agent-info">
+            <div class="agent-name">Documentation Agent</div>
+            <div class="agent-desc">Writes README, install guide & full API documentation</div>
+          </div>
+          <div class="agent-right">
+            <span class="status-dot" id="dot-documentation"></span>
+            <span class="badge pending" id="badge-documentation">Pending</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="result-section" id="resultSection" style="display:none">
+
+      <div class="result-hero">
+        <div class="result-hero-left">
+          <div class="result-check">✅</div>
+          <div>
+            <div class="result-title" id="projectTitle">Project Ready</div>
+            <div class="result-sub">Your project has been generated successfully</div>
+          </div>
+        </div>
+        <div class="score-ring" id="scoreRing">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#1e1e3a" stroke-width="4"/><circle id="scoreCircle" cx="22" cy="22" r="18" fill="none" stroke="#7c6fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 22 22)"/></svg>
+          <div class="score-label"><span id="scoreNum">0</span><small>/100</small></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-wrapper">
+        <div class="tabs">
+          <button class="tab active" onclick="showTab('requirement')" data-key="requirement">
+            <span>📋</span> Requirements
+          </button>
+          <button class="tab" onclick="showTab('ui_designer')" data-key="ui_designer">
+            <span>🎨</span> UI Design
+          </button>
+          <button class="tab" onclick="showTab('backend')" data-key="backend">
+            <span>⚙️</span> Backend
+          </button>
+          <button class="tab" onclick="showTab('database')" data-key="database">
+            <span>🗄️</span> Database
+          </button>
+          <button class="tab" onclick="showTab('tester')" data-key="tester">
+            <span>🧪</span> Test Report
+          </button>
+          <button class="tab" onclick="showTab('documentation')" data-key="documentation">
+            <span>📚</span> Docs
+          </button>
+        </div>
+      </div>
+
+      <div class="output-viewer">
+        <div class="viewer-toolbar">
+          <span class="viewer-label" id="viewerLabel">requirement_output.json</span>
+          <button class="copy-btn" onclick="copyOutput()">📋 Copy</button>
+        </div>
+        <pre id="outputContent">Select a tab to view agent output.</pre>
+      </div>
+
+      <!-- Download -->
+      <div class="download-bar">
+        <div class="download-info">
+          <span>🎉</span>
+          <div>
+            <div class="download-title">Project ZIP Ready</div>
+            <div class="download-sub">Includes all generated files</div>
+          </div>
+        </div>
+        <a href="/api/download" class="download-btn">⬇️ Download Project</a>
+      </div>
+
+    </section>
+
+    <!-- Error -->
+    <div class="error-banner" id="errorBanner" style="display:none">
+      <span class="error-icon">❌</span>
+      <div style="flex:1">
+        <div class="error-title">Something went wrong</div>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+      <button class="copy-btn" onclick="resetAndRetry()" style="flex-shrink:0;white-space:nowrap">🔄 Try Again</button>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Built with ❤️ using Groq LLM · Autonomous Dev Team</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

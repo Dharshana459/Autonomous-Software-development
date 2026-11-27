@@ -1,0 +1,21 @@
+# Environment variables & chat logs
+.env
+chat.md
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+ENV/
+
+# Generated run outputs
+generated_projects/*.zip
+generated_projects/*/
+outputs/*.json
+
+# IDE
+.vscode/
+.idea/
